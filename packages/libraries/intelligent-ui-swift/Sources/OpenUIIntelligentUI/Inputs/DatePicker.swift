@@ -71,7 +71,7 @@ private struct OIUCalendar: View {
     let selection: Date?
     let min: Date?
     let max: Date?
-    let pick: @MainActor (Date) -> Void
+    let pick: (Date) -> Void
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {

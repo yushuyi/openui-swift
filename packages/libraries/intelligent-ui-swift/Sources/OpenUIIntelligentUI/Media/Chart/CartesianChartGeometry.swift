@@ -50,10 +50,10 @@ struct CartesianChartGeometry {
         // d3 curveMonotoneX uses Steffen's limited interior slope.
         private static func tangent(_ a: CGPoint, _ b: CGPoint, _ c: CGPoint) -> CGFloat {
             let h0 = b.x - a.x, h1 = c.x - b.x
-            let s0 = (b.y - a.y) / h0, s1 = (c.y - b.y) / h1
-            let weighted = (s0 * h1 + s1 * h0) / (h0 + h1)
+            let s0: CGFloat = (b.y - a.y) / h0, s1: CGFloat = (c.y - b.y) / h1
+            let weighted: CGFloat = (s0 * h1 + s1 * h0) / (h0 + h1)
             if weighted.isNaN { return 0 }
-            let sign0 = s0 < 0 ? -1.0 : 1.0, sign1 = s1 < 0 ? -1.0 : 1.0
+            let sign0: CGFloat = s0 < 0 ? -1 : 1, sign1: CGFloat = s1 < 0 ? -1 : 1
             return (sign0 + sign1) * min(abs(s0), abs(s1), abs(weighted) / 2)
         }
     }

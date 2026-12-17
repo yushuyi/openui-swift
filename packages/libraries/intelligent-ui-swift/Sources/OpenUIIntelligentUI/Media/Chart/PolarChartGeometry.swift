@@ -21,8 +21,8 @@ struct PolarChartGeometry: Equatable {
         func collapsedPath(center: CGPoint, inner: CGFloat, outer: CGFloat, inset: CGFloat) -> Path? {
             guard !isFullCircle, inner > 0, inset > 0 else { return nil }
             let half = (end - start) / 2
-            guard half <= asin(min(1, inset / inner)) else { return nil }
-            let trim = asin(min(1, inset / outer))
+            guard half <= asin(Double(min(1, inset / inner))) else { return nil }
+            let trim = asin(Double(min(1, inset / outer)))
             guard half > trim else { return Path() }
             let middle = (start + end) / 2
             var path = Path()

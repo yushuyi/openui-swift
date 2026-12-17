@@ -69,7 +69,7 @@ struct ChartHover: View {
 
     var body: some View {
         let pointer = hover ?? tap
-        let hit = pointer.flatMap { hit(at: $0) }
+        let hit = pointer.flatMap { self.hit(at: $0) }
         ZStack {
             Group {
                 if let hit, data.kind == .bar {
